@@ -1,0 +1,7 @@
+{
+  "name": "multiapi",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,19 @@
+<ion-header>
+  <ion-toolbar><ion-title>Recuperar contraseña</ion-title></ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="doReset()">
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input [(ngModel)]="email" name="email" type="email" required></ion-input>
+    </ion-item>
+
+    <div style="margin-top:16px">
+      <ion-button expand="block" type="submit">Enviar correo</ion-button>
+    </div>
+
+    <div *ngIf="message" style="color:green; margin-top:12px">{{ message }}</div>
+    <div *ngIf="error" style="color:var(--ion-color-danger); margin-top:12px">{{ error }}</div>
+  </form>
+</ion-content>

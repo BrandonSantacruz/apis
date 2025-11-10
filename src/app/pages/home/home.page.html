@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Home - Multi API</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="display:flex; gap:8px; margin-bottom:16px;">
+    <ion-button (click)="getAll()">Obtener todo</ion-button>
+    <ion-button (click)="fetchJoke()">Chiste</ion-button>
+    <ion-button (click)="fetchCat()">Gato</ion-button>
+    <ion-button (click)="fetchDog()">Perro</ion-button>
+  </div>
+
+  <div *ngIf="loading">Cargando...</div>
+  <div *ngIf="error" style="color:var(--ion-color-danger)">{{ error }}</div>
+
+  <div *ngIf="joke" style="margin-bottom:16px;">
+    <h3>Chiste</h3>
+    <div *ngIf="joke.type === 'single'">
+      {{ joke.joke }}
+    </div>
+    <div *ngIf="joke.type === 'twopart'">
+      <strong>{{ joke.setup }}</strong><br/>
+      {{ joke.delivery }}
+    </div>
+  </div>
+
+  <div *ngIf="catImage || dogImage" style="display:flex; gap:12px; flex-wrap:wrap;">
+    <div *ngIf="catImage" style="width:200px">
+      <h4>Gato</h4>
+      <img [src]="catImage" style="max-width:100%; border-radius:8px" />
+    </div>
+    <div *ngIf="dogImage" style="width:200px">
+      <h4>Perro</h4>
+      <img [src]="dogImage" style="max-width:100%; border-radius:8px" />
+    </div>
+  </div>
+</ion-content>
